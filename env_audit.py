@@ -1,4 +1,5 @@
 import json, subprocess, sys
+from urllib.parse import quote
 
 repo = sys.argv[1]
 owner, name = repo.split("/")
@@ -24,7 +25,7 @@ for env in api(f"repos/{repo}/environments?per_page=100")["environments"]:
         found = ", ".join(f"{r['pattern']} ({r['matchingRefs']['totalCount']} now)" for r in classic)
         who = "branches matching: " + found
     else:
-        url = f"repos/{repo}/environments/{env['name']}/deployment-branch-policies?per_page=100"
+        url = f"repos/{repo}/environments/{quote(env['name'], safe='')}/deployment-branch-policies?per_page=100"
         found = ", ".join(f"{p['type']} {p['name']}" for p in api(url)["branch_policies"])
         who = "only: " + (found or "nothing")
     review = rules.get("required_reviewers")
