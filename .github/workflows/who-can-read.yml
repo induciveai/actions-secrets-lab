@@ -1,0 +1,25 @@
+name: who-can-read
+on:
+  push:
+    branches: [main, 'test/**']
+permissions: {}
+jobs:
+  repository-secret:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Can this job read it?
+        env:
+          S: ${{ secrets.DUMMY_REPO_SECRET }}
+        run: if [ -n "$S" ]; then echo "RESULT read, ${#S} chars, log shows $S"; else echo "RESULT empty"; fi
+  environment-secret:
+    strategy:
+      fail-fast: false
+      matrix:
+        env: [no-rules, protected-branches, main-only, needs-reviewer]
+    runs-on: ubuntu-latest
+    environment: ${{ matrix.env }}
+    steps:
+      - name: Can this job read it?
+        env:
+          S: ${{ secrets.DUMMY_ENV_SECRET }}
+        run: if [ -n "$S" ]; then echo "RESULT read, ${#S} chars, log shows $S"; else echo "RESULT empty"; fi
