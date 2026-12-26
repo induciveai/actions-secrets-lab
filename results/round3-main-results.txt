@@ -1,0 +1,5 @@
+environment-secret (no-rules) :: RESULT read, 30 chars, log shows *** :: 
+environment-secret (needs-reviewer) :: no result :: 
+environment-secret (protected-branches) :: RESULT read, 30 chars, log shows *** :: 
+environment-secret (main-only) :: RESULT read, 30 chars, log shows *** :: 
+repository-secret :: RESULT read, 30 chars, log shows *** :: 

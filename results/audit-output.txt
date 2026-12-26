@@ -1,0 +1,24 @@
+=== dummy classic rule (round 7 state)
+repository secrets: 1 (any branch a writer pushes can read them)
+main-only: only: branch main | no reviewer | admins can bypass
+needs-reviewer: ANY BRANCH | reviewer, SELF-APPROVAL ALLOWED | admins can bypass
+no-rules: ANY BRANCH | no reviewer | admins can bypass
+protected-branches: branches matching: no-such-branch (0 now) | no reviewer | admins can bypass
+=== ruleset on main only (rounds 5-6 state)
+repository secrets: 1 (any branch a writer pushes can read them)
+main-only: only: branch main | no reviewer | admins can bypass
+needs-reviewer: ANY BRANCH | reviewer, SELF-APPROVAL ALLOWED | admins can bypass
+no-rules: ANY BRANCH | no reviewer | admins can bypass
+protected-branches: ANY BRANCH (no classic rule; rulesets do not count) | no reviewer | admins can bypass
+=== classic rule on main (round 2 state)
+repository secrets: 1 (any branch a writer pushes can read them)
+main-only: only: branch main | no reviewer | admins can bypass
+needs-reviewer: ANY BRANCH | reviewer, SELF-APPROVAL ALLOWED | admins can bypass
+no-rules: ANY BRANCH | no reviewer | admins can bypass
+protected-branches: branches matching: main (1 now) | no reviewer | admins can bypass
+=== classic rules on main and test/*
+repository secrets: 1 (any branch a writer pushes can read them)
+main-only: only: branch main | no reviewer | admins can bypass
+needs-reviewer: ANY BRANCH | reviewer, SELF-APPROVAL ALLOWED | admins can bypass
+no-rules: ANY BRANCH | no reviewer | admins can bypass
+protected-branches: branches matching: main (1 now), test/* (6 now) | no reviewer | admins can bypass

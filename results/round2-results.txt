@@ -1,0 +1,5 @@
+repository-secret :: RESULT read, 30 chars, log shows *** :: 
+environment-secret (protected-branches) :: no result :: Branch "test/round2" is not allowed to deploy to protected-branches due to environment protection rules. | The deployment was rejected or didn't satisfy other protection rules.
+environment-secret (no-rules) :: RESULT read, 30 chars, log shows *** :: 
+environment-secret (main-only) :: no result :: Branch "test/round2" is not allowed to deploy to main-only due to environment protection rules. | The deployment was rejected or didn't satisfy other protection rules.
+environment-secret (needs-reviewer) :: no result :: 

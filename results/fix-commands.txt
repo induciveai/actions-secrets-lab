@@ -1,0 +1,5 @@
+before
+{"bypass":true,"name":"needs-reviewer","policy":null,"rules":[{"n":1,"prevent_self_review":false,"type":"required_reviewers","wait_timer":null}]}
+main
+after the fix commands
+{"bypass":true,"name":"needs-reviewer","policy":{"custom_branch_policies":true,"protected_branches":false},"rules":[{"n":1,"prevent_self_review":false,"type":"required_reviewers","wait_timer":null},{"n":0,"prevent_self_review":null,"type":"branch_policy","wait_timer":null}]}
